@@ -1,2 +1,85 @@
-# business-insights-360-atliq
-Cross-functional Power BI analytics for AtliQ Hardwares — Finance, Sales, Marketing, Supply Chain, Executive views
+# Business Insights 360 — Cross-Functional Analytics for AtliQ Hardwares
+
+> **AtliQ is making money at the product level (36.5% gross margin) but still posting a net loss (−6.6%). The problem isn't how much it sells — it's cost and forecasting. North America is the weakest region, at −13.7% net profit.**
+
+A Power BI report covering the Finance, Sales, Marketing, Supply Chain, and Executive views of AtliQ Hardwares — a global computer-hardware company that sells through retailers, direct channels, and distributors. The goal was to move the business off Excel-and-intuition reporting and onto one self-serve tool that answers, for every team: where are we making money, where are we losing it, and how good is our demand forecasting? *(All figures in USD, millions. Reporting year: FY2021.)*
+
+## Background & Overview
+
+AtliQ grew fast across global markets but ran its reporting on spreadsheets and gut feel — and got caught out by losses, especially after expanding in the Americas. Leadership needed a clearer picture across all functions.
+
+This project delivers that picture through five connected views:
+
+- **Finance** — the full profit-and-loss story
+- **Sales** — performance by customer and country
+- **Marketing** — profitability and performance by product and region
+- **Supply Chain** — how accurate the demand forecasts are
+- **Executive** — a single top-level summary for leadership
+
+## Data Structure
+
+The report is built on a **star schema** — the standard, efficient way to model analytics data:
+
+- **Fact tables** hold the transactions and numbers: actual sales, sales forecasts, and targets.
+- **Dimension tables** describe them: customer, product, market/region, and date.
+
+The fact tables connect to the dimension tables through key columns, which lets any measure be sliced by region, customer, product segment, year, or quarter.
+
+```
+   dim_customer ─┐
+   dim_product ──┤
+   dim_market ───┼──►  fact_sales
+   dim_date ─────┘     fact_forecast
+                       fact_targets
+```
+
+*(A full ERD image can be added here as `erd.png`.)*
+
+## Executive Summary
+
+For FY2021, AtliQ posted **$823.8M in net sales** at a **36.5% gross margin** — but a **net loss of −6.6%** (roughly −$54.7M). The gap between a healthy gross margin and a negative bottom line points to a cost problem, not a sales problem. **North America** is the biggest drag at −13.7% net profit, and demand forecasting is systematically under-predicting sales at major accounts, causing lost sales through stock-outs. The sections below break each of these down.
+
+## Insights Deep-Dive
+
+**1. The loss sits below the gross-margin line.**
+Gross margin is a healthy 36.5%, and every product segment is margin-positive (~36%). But net profit is −6.6%, driven by operational expense. This is a cost-and-operations issue, not a pricing or product-mix one.
+
+**2. North America is the worst-performing region.**
+NA posts −13.7% net profit on $177.9M of net sales — strong sales, poor profit conversion. LATAM is the only region with positive net profit (+6.2%); APAC (−7.5%) and EU (+1.4%) sit in between.
+
+**3. Forecasting is under-predicting demand.**
+Overall forecast accuracy is 80.2%, but several large customers — Amazon, BestBuy, Costco — are flagged **Out of Stock** with negative net error. In plain terms: the forecast expected less than customers actually wanted, so shelves ran empty and sales were lost.
+
+## Recommendation
+
+Before chasing more top-line growth, AtliQ should focus on two things:
+
+1. **Fix the cost structure in North America**, where the P&L turns negative despite strong sales. That region is where profit is leaking fastest.
+2. **Close the forecasting gaps at its biggest accounts** (Amazon, Costco), where out-of-stock events show demand is being under-forecast.
+
+The lever here is better margin conversion and inventory accuracy — not selling more.
+
+## Caveats & Assumptions
+
+- Sales data is loaded through December 2021; any months after that are out of scope.
+- The 2021-vs-2020 comparison is shown outside the main pivot, per a note in the source data, and should be read as directional.
+- Confidential fields in the underlying dataset are masked, as this is a training/simulated version of the company's data.
+- Figures are point-in-time for FY2021 and would shift as newer data is loaded.
+
+## Tools & Skills
+
+Power BI · DAX (dynamic benchmark / last-year / target switching, time intelligence) · Power Query · star-schema data modeling · profit-and-loss analysis · performance-matrix and top-N analysis · stakeholder-oriented dashboard design
+
+## Screenshots
+
+*(Add in this order:)*
+1. `home.png` — navigation / landing page
+2. `finance-view.png` — profit-and-loss statement and net-sales trend
+3. `sales-view.png` — key metrics by customer and country
+4. `marketing-view.png` — net-profit breakdown and regional performance
+5. `supply-chain-view.png` — forecast accuracy and stock-out risk
+6. `executive-view.png` — consolidated top-level dashboard
+
+---
+
+*Built as part of the Codebasics Data Analytics Bootcamp. The data is from a simulated but realistic company (AtliQ Hardwares); confidential fields are masked.*
