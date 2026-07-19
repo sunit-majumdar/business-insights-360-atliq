@@ -72,11 +72,22 @@ Power BI · DAX (dynamic benchmark / last-year / target switching, time intellig
 
 ## Screenshots
 
+**Home / Navigation** — overview of all views and how to use the report
 ![Home](home.png)
+
+**Finance View** — P&L statement and net-sales trend vs. benchmark
 ![Finance View](finance-view.png)
+
+**Sales View** — key metrics by customer and country, net sales vs. gross margin
 ![Sales View](sales-view.png)
+
+**Marketing View** — product category performance and regional net-profit breakdown
 ![Marketing View](marketing-view.png)
+
+**Supply Chain View** — forecast accuracy and stock-out/excess-inventory risk by customer
 ![Supply Chain View](supply-chain-view.png)
+
+**Executive View** — consolidated top-level summary across all functions
 ![Executive View](executive-view.png)
 
 ---
