@@ -18,22 +18,18 @@ This project delivers that picture through five connected views:
 
 ## Data Structure
 
-The report is built on a **star schema** — the standard, efficient way to model analytics data:
+The report is built on a snowflake schema, where some lookup tables are themselves broken into smaller reference tables. This model has four layers:
 
-- **Fact tables** hold the transactions and numbers: actual sales, sales forecasts, and targets.
-- **Dimension tables** describe them: customer, product, market/region, and date.
 
-The fact tables connect to the dimension tables through key columns, which lets any measure be sliced by region, customer, product segment, year, or quarter.
+- Core dimensions describe the business: dim_customer, dim_market, dim_product, dim_date.
 
-```
-   dim_customer ─┐
-   dim_product ──┤
-   dim_market ───┼──►  fact_sales
-   dim_date ─────┘     fact_forecast
-                       fact_targets
-```
+- Calculated dimensions are smaller lookup tables split out from the core ones — sub_zone (from dim_market), category (from dim_product), fiscal_year (from dim_date) — so slicers and visuals can filter at just that level without pulling in every column of the parent table.
 
-*(A full ERD image can be added here as `erd.png`.)*
+- Fact tables hold the actual transactions: fact_actuals_estimates (real sales and estimates) and fact_forecast_monthly (forecast numbers).
+
+- Cost and price allocation tables feed the P&L build: gross_price, manufacturing_cost, freight_cost, pre_invoice_deductions, post_invoice_deductions, and Operational Expenses — each one joined in by product, market, and fiscal year.
+
+There's also a dedicated Key Measures table that holds all the DAX measures (kept separate from any data table, which is standard best practice), plus a few supporting tables for the target comparison, market share, and a what-if parameter (Target Gap Tolerance) that drives an interactive slider.
 
 ## Executive Summary
 
