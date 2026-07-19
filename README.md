@@ -72,14 +72,13 @@ Power BI · DAX (dynamic benchmark / last-year / target switching, time intellig
 
 ## Screenshots
 
-*(Add in this order:)*
-1. `home.png` — navigation / landing page
-2. `finance-view.png` — profit-and-loss statement and net-sales trend
-3. `sales-view.png` — key metrics by customer and country
-4. `marketing-view.png` — net-profit breakdown and regional performance
-5. `supply-chain-view.png` — forecast accuracy and stock-out risk
-6. `executive-view.png` — consolidated top-level dashboard
+![Home](home.png)
+![Finance View](finance-view.png)
+![Sales View](sales-view.png)
+![Marketing View](marketing-view.png)
+![Supply Chain View](supply-chain-view.png)
+![Executive View](executive-view.png)
 
 ---
 
-*Built as part of the Codebasics Data Analytics Bootcamp. The data is from a simulated but realistic company (AtliQ Hardwares); confidential fields are masked.*
+*The data is from a simulated but realistic company (AtliQ Hardwares); confidential fields are masked.*
