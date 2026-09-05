@@ -16,21 +16,6 @@ This project delivers that picture through five connected views:
 - **Supply Chain** — how accurate the demand forecasts are
 - **Executive** — a single top-level summary for leadership
 
-## Data Structure
-
-The report is built on a snowflake schema, where some lookup tables are themselves broken into smaller reference tables. This model has four layers:
-
-
-- Core dimensions describe the business: dim_customer, dim_market, dim_product, dim_date.
-
-- Calculated dimensions are smaller lookup tables split out from the core ones — sub_zone (from dim_market), category (from dim_product), fiscal_year (from dim_date) — so slicers and visuals can filter at just that level without pulling in every column of the parent table.
-
-- Fact tables hold the actual transactions: fact_actuals_estimates (real sales and estimates) and fact_forecast_monthly (forecast numbers).
-
-- Cost and price allocation tables feed the P&L build: gross_price, manufacturing_cost, freight_cost, pre_invoice_deductions, post_invoice_deductions, and Operational Expenses — each one joined in by product, market, and fiscal year.
-
-There's also a dedicated Key Measures table that holds all the DAX measures (kept separate from any data table, which is standard best practice), plus a few supporting tables for the target comparison, market share, and a what-if parameter (Target Gap Tolerance) that drives an interactive slider.
-
 ## Executive Summary
 
 For FY2021, AtliQ posted **$823.8M in net sales** at a **36.5% gross margin** — but a **net loss of −6.6%** (roughly −$54.7M). The gap between a healthy gross margin and a negative bottom line points to a cost problem, not a sales problem. **North America** is the biggest drag at −13.7% net profit, and demand forecasting is systematically under-predicting sales at major accounts, causing lost sales through stock-outs. The sections below break each of these down.
@@ -51,16 +36,38 @@ Overall forecast accuracy is 80.2%, but several large customers — Amazon, Best
 Before chasing more top-line growth, AtliQ should focus on two things:
 
 1. **Fix the cost structure in North America**, where the P&L turns negative despite strong sales. That region is where profit is leaking fastest.
+
+- **Owner**: NA Regional Finance Lead, with Operations
+- **Expected impact**: Moving NA from −13.7% toward breakeven would close most of AtliQ's overall −6.6% net loss, since NA is the single largest drag identified
+- **Metric to track**: NA Net Profit % (quarterly)
+
 2. **Close the forecasting gaps at its biggest accounts** (Amazon, Costco), where out-of-stock events show demand is being under-forecast.
+
+- **Owner**: Demand Planning / Supply Chain, with the named account leads
+- **Expected impact**: Reduces stock-out-driven lost sales at these accounts without any change to pricing
+- **Metric to track**: Forecast Accuracy % at named-account level (currently 80.2% overall)
 
 The lever here is better margin conversion and inventory accuracy — not selling more.
 
 ## Caveats & Assumptions
 
 - Sales data is loaded through December 2021; any months after that are out of scope.
-- The 2021-vs-2020 comparison is shown outside the main pivot, per a note in the source data, and should be read as directional.
 - Confidential fields in the underlying dataset are masked, as this is a training/simulated version of the company's data.
 - Figures are point-in-time for FY2021 and would shift as newer data is loaded.
+
+## Data Structure
+
+The report is built on a Snowflake schema, where some lookup tables are themselves broken into smaller reference tables. This model has four layers:
+
+- Core dimensions describe the business: dim_customer, dim_market, dim_product, dim_date.
+
+- Calculated dimensions are smaller lookup tables split out from the core ones — sub_zone (from dim_market), category (from dim_product), fiscal_year (from dim_date) — so slicers and visuals can filter at just that level without pulling in every column of the parent table.
+
+- Fact tables hold the actual transactions: fact_actuals_estimates (real sales and estimates) and fact_forecast_monthly (forecast numbers).
+
+- Cost and price allocation tables feed the P&L build: gross_price, manufacturing_cost, freight_cost, pre_invoice_deductions, post_invoice_deductions, and Operational Expenses — each one joined in by product, market, and fiscal year.
+
+There's also a dedicated Key Measures table that holds all the DAX measures (kept separate from any data table, which is standard best practice), plus a few supporting tables for the target comparison, market share, and a what-if parameter (Target Gap Tolerance) that drives an interactive slider.
 
 ## Tools & Skills
 
